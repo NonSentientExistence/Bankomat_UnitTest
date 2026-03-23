@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Bankomat.Tests/Bankomat.Tests.csproj" />
+  <Project Path="Bankomat/Bankomat.csproj" />
+</Solution>
