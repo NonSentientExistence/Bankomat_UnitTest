@@ -85,7 +85,44 @@ public class CardTest
         atm.EnterPin("0123");
         atm.Withdraw(12000);
 
+        Assert.False(account.GetBalance() > 0);
+    }
+    [Fact]
+    public void CardWithdrawalTest2()
+    {
+        atm.InsertCard(card);
+        atm.EnterPin("0123");
+        atm.Withdraw(7000);
+        Assert.False(account.GetBalance() > 0);
+    }
+    [Fact]
+    public void CardWithdrawalTest3()
+    {
+        atm.InsertCard(card);
+        atm.EnterPin("0123");
+        atm.Withdraw(5000);
+        atm.EjectCard();
+        atm.InsertCard(card);
+        atm.EnterPin("0123");
+        atm.Withdraw(7000);
+        Assert.True(atm.AtmBalance >= 0);
+        atm.Withdraw(6000);
         Assert.True(account.GetBalance() > 0);
+        
+    }
+
+    [Fact]
+    public void CardWithdrawalTest4()
+    {
+        atm.InsertCard(card);
+        atm.EnterPin("0123");
+        atm.Withdraw(5000);
+        atm.EjectCard();
+        atm.InsertCard(card);
+        atm.EnterPin("0123");
+        atm.Withdraw(6000);
+        Assert.True(account.GetBalance() >= 0);
+        
     }
 
 }
